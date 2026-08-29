@@ -294,25 +294,15 @@ section {
     padding: 3rem;
 }
 
-.about-card ul {
-    list-style: none;
-}
-
-.about-card li {
-    margin-bottom: 1.2rem;
-    padding-left: 2rem;
-    position: relative;
+.about-text {
     color: var(--text-primary);
-    font-size: 1.1rem;
+    font-size: 1.15rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    text-align: justify;
 }
-
-.about-card li::before {
-    content: '▹';
-    position: absolute;
-    left: 0;
-    color: var(--accent-color);
-    font-size: 1.5rem;
-    top: -4px;
+.about-text:last-child {
+    margin-bottom: 0;
 }
 
 /* Skills Section */
@@ -431,18 +421,21 @@ section {
 }
 
 .timeline-content li {
-    margin-bottom: 1rem;
-    padding-left: 1.5rem;
+    margin-bottom: 1.2rem;
     position: relative;
     color: var(--text-secondary);
     font-size: 0.95rem;
+    line-height: 1.6;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
 }
 
-.timeline-content li::before {
-    content: '→';
-    position: absolute;
-    left: 0;
+.list-icon {
     color: var(--accent-color);
+    font-size: 1.1rem;
+    margin-top: 4px;
+    flex-shrink: 0;
 }
 
 /* Certifications & Education */
@@ -544,33 +537,83 @@ footer p {
     transform: translateY(0);
 }
 
-/* Responsive Design */
-@media (max-width: 992px) {
-    .timeline::after {
-        left: 31px;
-    }
-    .timeline-item {
-        width: 100%;
-        left: 0 !important;
-        padding-left: 80px;
-    }
-    .timeline-item::after {
-        left: 21px !important;
-    }
-    .split-layout {
-        grid-template-columns: 1fr;
-    }
+/* Navbar additions for Mobile */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
 }
 
+.hamburger {
+    display: none;
+    font-size: 1.8rem;
+    color: var(--text-primary);
+    cursor: pointer;
+    z-index: 1001;
+}
+
+/* Responsive Design */
+/* Tablets (up to 1024px) */
+@media (max-width: 1024px) {
+    section { padding: 80px 0; }
+    .hero h1 { font-size: 3.5rem; }
+    .split-layout { grid-template-columns: 1fr; gap: 2rem; }
+    
+    /* Timeline adjustments */
+    .timeline::after { left: 31px; }
+    .timeline-item { width: 100%; left: 0 !important; padding-left: 80px; }
+    .timeline-item::after { left: 21px !important; }
+}
+
+/* Mobile Devices (up to 768px) */
 @media (max-width: 768px) {
-    .hero h1 {
-        font-size: 3rem;
-    }
+    section { padding: 60px 0; }
+    .section-title { font-size: 2rem; margin-bottom: 2rem; }
+    
+    .hero { padding-top: 100px; }
+    .hero h1 { font-size: 2.8rem; }
+    .hero h2 { font-size: 1.2rem; }
+    .hero-cta { flex-direction: column; gap: 1rem; width: 100%; }
+    .hero-cta .btn-primary { width: 100%; }
+    
+    /* Navbar / Hamburger */
+    .hamburger { display: block; }
     .nav-links {
-        display: none; /* Add a hamburger menu for production */
-    }
-    .hero-cta {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        height: 100vh;
+        background: var(--bg-color);
         flex-direction: column;
-        gap: 1rem;
+        justify-content: center;
+        align-items: center;
+        transition: 0.3s ease-in-out;
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        gap: 3rem;
     }
+    .nav-links.active {
+        right: 0;
+    }
+    .nav-right .btn-primary {
+        display: none; /* Hide 'Contact Me' button in navbar on mobile to save space */
+    }
+    
+    .about-card { padding: 2rem 1.5rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .timeline-item { padding: 1.5rem; padding-left: 70px; margin-bottom: 2rem; }
+    .timeline::after { left: 20px; }
+    .timeline-item::after { left: 10px !important; width: 16px; height: 16px; top: 32px; }
+    
+    .edu-card { padding: 2rem 1rem; }
+    .cert-list li { flex-direction: column; text-align: center; }
+}
+
+/* Small Phones (up to 480px) */
+@media (max-width: 480px) {
+    .hero h1 { font-size: 2.2rem; }
+    .timeline-item { padding-left: 50px; }
+    .timeline::after { left: 15px; }
+    .timeline-item::after { left: 5px !important; }
 }
