@@ -219,12 +219,12 @@ section {
 
 /* Hero Section */
 .hero {
-    height: 100vh;
+    height: auto;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding-top: 80px;
+    padding: 130px 0 36px;
 }
 
 .hero-content {
@@ -287,6 +287,32 @@ section {
 
 .social-icon:hover {
     color: var(--accent-color);
+}
+
+.hero-profile {
+    width: 155px;
+    height: 155px;
+    margin: 2.5rem auto 0;
+    padding: 4px;
+    border-radius: 50%;
+    background: var(--accent-gradient);
+    box-shadow: 0 12px 30px rgba(79, 70, 229, 0.18);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero-profile:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 36px rgba(79, 70, 229, 0.24);
+}
+
+.hero-profile img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 38% 50%;
+    border: 3px solid #ffffff;
+    display: block;
 }
 
 /* About Section */
@@ -513,6 +539,102 @@ section {
     font-weight: 600;
 }
 
+/* Tools & Tech Stack Marquee */
+.tech-marquee-section {
+    padding: 2.5rem 0;
+    overflow: hidden;
+}
+
+.marquee-label {
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+.marquee-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 0.5rem 0;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+
+.marquee-track {
+    display: flex;
+    gap: 1.25rem;
+    width: max-content;
+    animation: marquee-scroll 38s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+.marquee-group {
+    display: flex;
+    gap: 1.25rem;
+    flex-shrink: 0;
+}
+
+.tech-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.75rem 1.35rem;
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    box-shadow: var(--glass-shadow);
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    white-space: nowrap;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tech-pill i {
+    color: var(--accent-color);
+    font-size: 1.1rem;
+}
+
+.tech-pill:hover {
+    transform: translateY(-2px);
+    border-color: rgba(79, 70, 229, 0.35);
+    box-shadow: 0 10px 25px rgba(79, 70, 229, 0.12);
+}
+
+@keyframes marquee-scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(calc(-50% - 0.625rem));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+        animation: none;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+    }
+    .marquee-group {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .marquee-group[aria-hidden="true"] {
+        display: none;
+    }
+}
+
 /* Footer */
 footer {
     padding: 2rem 0;
@@ -570,11 +692,12 @@ footer p {
     section { padding: 60px 0; }
     .section-title { font-size: 2rem; margin-bottom: 2rem; }
     
-    .hero { padding-top: 100px; }
+    .hero { padding: 105px 0 24px; }
     .hero h1 { font-size: 2.8rem; }
     .hero h2 { font-size: 1.2rem; }
     .hero-cta { flex-direction: column; gap: 1rem; width: 100%; }
     .hero-cta .btn-primary { width: 100%; }
+    .hero-profile { width: 130px; height: 130px; margin-top: 2rem; }
     
     /* Navbar / Hamburger */
     .hamburger { display: block; }
@@ -601,6 +724,8 @@ footer p {
     }
     
     .about-card { padding: 2rem 1.5rem; }
+    .tech-marquee-section { padding: 1.5rem 0; }
+    .tech-pill { padding: 0.6rem 1.1rem; font-size: 0.88rem; }
     .skills-grid { grid-template-columns: 1fr; }
     .timeline-item { padding: 1.5rem; padding-left: 70px; margin-bottom: 2rem; }
     .timeline::after { left: 20px; }

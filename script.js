@@ -1,4 +1,27 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // Auto-calculate total experience since Feb 2021
+    const experienceEl = document.getElementById('experience-years');
+    if (experienceEl) {
+        const startYear = 2021;
+        const startMonth = 1; // February (0-indexed)
+        const now = new Date();
+        const totalMonths = (now.getFullYear() - startYear) * 12 + (now.getMonth() - startMonth);
+
+        if (totalMonths > 0) {
+            const years = Math.floor(totalMonths / 12);
+            const months = totalMonths % 12;
+            const yearLabel = years === 1 ? 'year' : 'years';
+
+            if (months >= 8) {
+                experienceEl.textContent = `nearly ${years + 1} years`;
+            } else if (months === 0) {
+                experienceEl.textContent = `${years} ${yearLabel}`;
+            } else {
+                experienceEl.textContent = `${years}+ ${yearLabel}`;
+            }
+        }
+    }
+
     // Mobile Menu Toggle
     const hamburger = document.querySelector('.hamburger');
     const navMenu = document.querySelector('.nav-links');
